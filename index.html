@@ -120,7 +120,7 @@ footer{margin-top:22px;font-size:15px;max-width:75ch}
       <div id="cards"></div>
       <div class="row"><button id="again">Say it again</button><button id="stop">Stop</button></div>
     </div>
-    <p id="err" hidden>The sound didn't play. Press "Say it again".</p>
+    <p id="err" hidden>The sound didn't play. Check your connection and press "Say it again".</p>
   </div>
 </main>
 <section class="board"><main>
@@ -154,6 +154,11 @@ function run(list){steps=list;heard=false;$('err').hidden=true;next()}
 function next(){
   step=steps.shift()||null; light(step?.lang);
   if(!step){snd.pause();return}
+  if(step.number){                       // texts of a language just chosen may still be on their way
+    const s=step;
+    Promise.all(picked.map(load)).then(()=>{if(step!==s)return;show(s.number);steps=script(s.number);if(!steps.length)$('err').hidden=false;next()});
+    return;
+  }
   const s=step, same=snd.getAttribute('src')===s.src;
   if(!same) snd.src=s.src;
   const seek=()=>{if(step===s&&Math.abs(snd.currentTime-s.from)>.02)snd.currentTime=s.from};
@@ -205,10 +210,10 @@ function draw(){
   const n=left[r[0]%left.length];
   called.push(n); save('tombola-called',called); disarm(); hush(); show(n);
   for(const c of picked){const a=new Audio();a.preload='auto';a.src=file(c,n)}      // fetch ahead
-  run([{src:'audio/rattle.mp3',from:0},...script(n)]);
+  run([{src:'audio/rattle.mp3',from:0},{number:n}]);
   const s=document.querySelector('.pick'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
 }
-function repeat(n){hush();show(n);run(script(n))}
+function repeat(n){hush();show(n);run([{number:n}])}
 function disarm(){clearTimeout(armed);armed=0;$('new').textContent='New game'}
 
 /* language picker */
