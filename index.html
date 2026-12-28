@@ -136,7 +136,7 @@ footer{margin-top:22px;font-size:15px;max-width:75ch}
   <div id="list"></div>
   <div class="end"><p id="sum" aria-live="polite"></p><button id="done">Done</button></div>
 </dialog>
-<script src="langs.js"></script>
+<script>document.write('<script src="langs.js"><\/script>')/* written late so that it follows the base address set at the top */</script>
 <script>
 {
 const $=i=>document.getElementById(i), RTL=new Set(['ar','ar-LB','fa','he','ps','ur']);
