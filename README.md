@@ -2,7 +2,7 @@
 
 A talking caller for tombola, the Neapolitan Christmas bingo. Press the button and a number from 1 to 90 comes out of the basket. The app calls it aloud, then tells you what it stands for in the Smorfia, the Neapolitan book of numbers, with a joke.
 
-**[Play it in your browser](https://causius0.github.io/tombola/)**. Free, no sign-up, no ads, no tracking code.
+**[Play it at causio.si/tombola](https://causio.si/tombola)** ([mirror](https://causius0.github.io/tombola/)). Free, no sign-up, no ads, no tracking code.
 
 [Watch a short demo with sound](docs/demo.mp4)
 
