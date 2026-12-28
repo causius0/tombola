@@ -1,0 +1,90 @@
+Taliansko|Číslo jedna a ona to vie!
+Dievčatko|Malý, milý a už vedie dom.
+Mačka|Jedáva, spí, má na starosti.
+Prasa|V Neapole nič nevyjde nazmar.
+Ruka|Ako by bez nej hovoril Neapolčan?
+Ten, ktorý sa pozerá do zeme|Tajomstvo dámy. Spýtaj sa babičky.
+Hlinený hrniec|Pozor, rozbiješ, kúpiš.
+Madonna|Nech dohliadne na tvoju kartu do tomboly.
+Rod detí|Toľko detí a všetky hladné.
+Fazuľa|Zjedzte ich alebo si nimi označte svoju kartu.
+Malé myši|Rýchlo, zavolajte niekto číslo tri!
+Vojak|Pozor! V pohode! Teraz obed.
+Svätý Anton|Stratili ste niečo? Je to tvoj muž.
+Opilec|Ešte jeden pohár. Povedal to pred piatimi pohármi.
+Chlapec|Hej chlapče, zosadni z toho skútra!
+Zadoček|V taliančine toto slovo znamená aj šťastie. Budete ho potrebovať.
+Nešťastie|Nešťastné číslo Talianska. Dotknite sa železa, rýchlo!
+Krv|San Gennaro, urob svoj zázrak!
+Smiech|Kto vyhrá tombolu, smeje sa posledný.
+Večierok|Hudba, víno a nikto nejde spať.
+Nahá žena|Dajte jej niekto kabát, prechladne.
+Ten blázon|Každá rodina má jeden. Pozrite sa okolo stola.
+Ten blázon|Nebudem menovať mená. Sedí práve tu.
+polícia|Správajte sa prirodzene, všetci.
+Vianoce|Veselé Vianoce! Teraz odovzdajte panettone.
+Malá Anna|Anna, poď k oknu!
+Komorový hrniec|Držte sa za nos a sledujte svoje kroky.
+Prsia|Bože môj, taká hojnosť!
+Otec všetkých detí|A nie, nemyslíme otca.
+Poručíkove delové gule|Delové gule, samozrejme. čo si myslel?
+Prenajímateľ|Pst! Neotvárajte dvierka. Chce nájom.
+Veľký úhor|Vianočná večera utiekla z vane!
+Kristove roky|Tridsaťtri rokov a aký príbeh.
+Hlava|Skúste z času na čas použiť ten svoj.
+Malý vtáčik|Tweet tweet! Vie, kto vyhráva.
+Kastanety|Všetci hore, je čas na tarantellu!
+Mních|Modlí sa za nás a pije za všetkých.
+Výprask|To je to, čo podvodníci dostanú pri tomto stole.
+Lano okolo krku|Tiež známy ako úver na bývanie.
+Kýla|Kto ti povedal, aby si tú chladničku zdvihol sám?
+Nôž|Kľud, je to len na salámu.
+Káva|Krátke, obarené a dobré v ktorúkoľvek hodinu.
+Žena na balkóne|Všetko vidí, všetko vie a všetko povie.
+Väzenie|Prineste mu niekto pomaranče.
+Dobré víno|Naplňte poháre. Na zdravie!
+Peniaze|Dnes tu, preč do Vianoc.
+Mŕtvy muž|Tento je tichý. Počkajte na ďalší.
+Mŕtvy muž, ktorý rozpráva|Ak ti dá čísla, stav na ne!
+Kus mäsa|Do hrnca. Šesť hodín na nízkej teplote.
+Chlieb|Utrite si ním omáčku z taniera!
+Záhrada|Cítite vôňu citrónovníkov?
+matka|Máte len jeden. Zavolaj jej!
+Starý muž|Za jeho čias bolo všetko lepšie.
+Klobúk|Klobúk dole, dámy a páni.
+Hudba|Maestro, mandolína, prosím!
+Padá dole|Bang! Nikto nič nevidel.
+Hrbáč|Obľúbený talizman pre šťastie Neapola.
+Balíček|Kúpili ste si telefón. Vnútri je to tehla.
+Vlasy na tele|Zavolajte niekto holiča.
+To stonanie|Ešte ani jedno číslo, chudák.
+Poľovník|Prišiel domov s ničím iným ako s príbehmi.
+Zavraždený muž|Nič som nevidel. Hral som tombolu.
+Nevesta|Nech žije nevesta! A kto platí jedlo?
+Frak|Oblečený ako princ, bez peňazí vo vrecku.
+Plač|Osušte si oči, vaše číslo môže ešte prísť.
+Dve pŕhľavy|Stále slobodný. Nejakých dobrovoľníkov?
+Chobotnica v gitare|Nepýtajte sa, ako sa to tam dostalo.
+Horúca polievka|Príďte k stolu skôr, ako vychladne!
+Hore nohami|Otočte to. Je to rovnaké číslo. Prestaň sa smiať!
+Bytový dom|Piate poschodie a výťah je pokazený.
+Bezcenný muž|Všetci poznáme jednu.
+Zázrak|Ach, aký zázrak!
+Nemocnica|Daj mu vývar, chudák.
+Jaskyňa|Krásne, ale doneste si sveter.
+Pulcinella|Hladný, ospalý a alergický na prácu.
+Fontána|Čerstvá voda, kto je smädný?
+Malí čerti|Všetci sedia pri tomto stole.
+Krásne dievča|Každý skúter v Neapole len spomalil.
+Zlodej|Všetci si skontrolujte peňaženku.
+Ústa|Zatvorte to, prosím, voláme na čísla.
+Kvety|Vezmite ich svojej žene. Vieš prečo.
+Prestretý stôl|Jedzte, jedzte! Si príliš tenký.
+Zlé počasie|Oblečte si teplú vestu. Babička trvá na tom.
+kostol|Choď a priznaj sa. Môže to chvíľu trvať.
+Duše v očistci|Stále čaká. Ako ty, pre to posledné číslo.
+Obchod|Dnes bez kreditu. Vráťte sa zajtra.
+Vši|A teraz všetkých svrbí hlava.
+Syry caciocavallo|Dve z nich, visiace vedľa seba.
+Stará žena|Vždy vyhrá. Nikto nevie ako.
+Strach|Ach, aké strašidelné! Je to najvyššie číslo!

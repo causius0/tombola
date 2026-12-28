@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tombola napoletana</title>
+<meta name="description" content="A talking tombola caller. Press the button, hear the number and its cheeky Neapolitan meaning, in the languages you pick.">
+<meta property="og:title" content="Tombola napoletana">
+<meta property="og:description" content="A talking tombola caller. Press the button, hear the number and its cheeky Neapolitan meaning, in the languages you pick.">
+<meta property="og:image" content="https://causius0.github.io/tombola/docs/card.png">
+<meta property="og:url" content="https://causius0.github.io/tombola/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cairo:wght@500;700&family=Lalezar&family=Nunito+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c9211e,#5c0f10);--ink:#fff;--paper:light-dark(#fff,#2a0a0b);--pen:light-dark(#2b0b0a,#ffece6);--sq:light-dark(#f6dcd6,#451315);--sqt:light-dark(#8c3a33,#d08d85);--sun:#ffd321;--dark:#2b0b0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+header,main{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:14px 0}
+h1{font:400 32px/1.05 "Alfa Slab One",Rockwell,serif;margin:0;flex:1}
+header button{min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 2px #fff9;font-weight:700}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px clamp(16px,4vw,56px);align-items:center;padding-block:10px 26px}
+.pick{text-align:center}
+#basket{display:block;width:100%;max-width:370px;margin:auto;padding:0;border-radius:24px}
+#basket svg{display:block;width:100%;overflow:visible}
+#draw{background:var(--sun);color:var(--dark);font:400 24px/1.1 "Alfa Slab One",Rockwell,serif;width:100%;max-width:370px;min-height:68px;border-radius:18px;box-shadow:0 6px 0 #a86a00;margin-top:12px}
+#draw:active{transform:translateY(4px);box-shadow:0 2px 0 #a86a00}
+#draw:disabled{opacity:.6;cursor:default}
+#token text{font:400 62px "Alfa Slab One",Rockwell,serif}
+.shake #wicker{animation:shake .8s}
+.shake #token{animation:pop .5s .55s backwards cubic-bezier(.3,1.5,.6,1)}
+@keyframes shake{15%,55%{transform:rotate(-7deg)}35%,75%{transform:rotate(7deg)}}
+@keyframes pop{from{transform:translateY(150px) scale(.3);opacity:0}}
+#wicker,#token{transform-origin:50% 70%;transform-box:fill-box}
+#cards{display:grid;gap:4px 10px;grid-template-columns:minmax(0,1fr)}
+#cards.many{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.say{display:block;width:100%;text-align:start;padding:10px 16px;border-radius:14px;transition:background .2s,color .2s}
+.say:hover{background:#0002}
+.say.on{background:#fff;color:var(--dark)}
+.say small{display:block;font-size:14px;font-weight:700;opacity:.85}
+.say b{display:block;font:400 clamp(21px,2.7vw,30px)/1.2 "Alfa Slab One",Lalezar,Rockwell,serif;margin-block:2px 3px}
+.many .say b{font-size:21px}
+[dir=rtl]{font-family:Cairo,"Geeza Pro",sans-serif}
+dialog{width:min(720px,100vw - 24px);height:min(760px,100dvh - 24px);border:0;border-radius:20px;padding:0;background:var(--paper);color:var(--pen)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000a}
+.top{padding:18px 18px 10px}
+.top h2{font:400 26px/1.1 "Alfa Slab One",Rockwell,serif;margin:0 0 4px}
+.top p{margin:0 0 12px}
+#find{width:100%;min-height:46px;padding:0 14px;font:inherit;color:inherit;background:var(--sq);border:0;border-radius:12px}
+#find:focus-visible{outline:3px solid light-dark(#c9211e,#ffd321)}
+#list{flex:1;overflow-y:auto;padding:4px 18px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:6px;align-content:start;grid-auto-rows:max-content}
+#list h3{grid-column:1/-1;font:700 16px/1.3 "Nunito Sans",sans-serif;margin:12px 0 2px}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:8px;text-align:start;min-height:54px;padding:6px 10px 6px 14px;border-radius:12px;background:var(--sq);line-height:1.25}
+#list button b{display:block}#list small{font-size:14px;opacity:.8}
+#list i{font:700 15px/28px "Nunito Sans",sans-serif;text-align:center;height:28px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--sqt)}
+#list [aria-pressed=true]{background:light-dark(#c9211e,#b3201d);color:#fff}
+#list [aria-pressed=true] i{background:var(--sun);color:var(--dark);box-shadow:none}
+.end{display:flex;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid var(--sq)}
+.end p{flex:1;margin:0;font-size:15px}
+.end button{min-height:46px;padding:0 22px;border-radius:14px;font-weight:800;background:var(--sun);color:var(--dark)}
+.end button:disabled{opacity:.5}
+footer{margin-top:22px;font-size:15px;max-width:75ch}
+.board a{color:inherit;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;padding-inline:16px;margin-top:8px}
+.row button{min-height:44px;padding:0 18px;border-radius:22px;background:#0003;font-weight:700}
+.row button:disabled{opacity:.45;cursor:default}
+#hint{padding:0 16px;font-size:20px;max-width:32ch}
+#err{padding:0 16px;font-weight:700}
+.board{background:var(--paper);color:var(--pen);padding-block:20px 40px}
+.board p{margin:0 0 12px;font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.7vw,8px)}
+#grid button{height:clamp(36px,5.4vw,54px);padding:0;border-radius:8px;background:var(--sq);color:var(--sqt);font:400 clamp(14px,2.1vw,22px)/1 "Alfa Slab One",Rockwell,serif;cursor:default}
+#grid .out{background:light-dark(#c9211e,#e0403a);color:#fff;cursor:pointer}
+#grid .now{background:var(--sun);color:var(--dark)}
+[hidden]{display:none!important}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}h1{flex-basis:100%}header button{flex:1}#basket{max-width:240px}.say{padding-inline:12px}.row,#hint,#err{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.shake *{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tombola</h1>
+  <button id="langs">Languages</button>
+  <button id="new">New game</button>
+</header>
+<main class="stage">
+  <div class="pick">
+    <button id="basket" aria-label="Shake the basket and draw a number">
+      <svg viewBox="0 0 360 330" aria-hidden="true">
+        <defs>
+          <pattern id="weave" width="28" height="20" patternUnits="userSpaceOnUse"><rect width="28" height="20" fill="#d79a4a"/><path d="M0 5h14M14 15h14" stroke="#f0c27a" stroke-width="7"/><path d="M14 5h14M0 15h14" stroke="#b87830" stroke-width="7"/></pattern>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9bd"/><stop offset="1" stop-color="#e2ad62"/></linearGradient>
+          <clipPath id="cup"><path d="M64 178Q180 214 296 178L258 300Q180 328 102 300Z"/></clipPath>
+        </defs>
+        <ellipse cx="190" cy="312" rx="120" ry="14" fill="#0003"/>
+        <g id="wicker">
+          <ellipse cx="180" cy="178" rx="120" ry="30" fill="#5b2f10"/>
+          <g fill="#e9bd78" stroke="#8a5523" stroke-width="2"><ellipse cx="112" cy="182" rx="22" ry="12"/><ellipse cx="248" cy="183" rx="22" ry="12"/><ellipse cx="150" cy="192" rx="22" ry="11"/><ellipse cx="212" cy="193" rx="22" ry="11"/></g>
+          <g clip-path="url(#cup)"><rect x="50" y="170" width="260" height="160" fill="url(#weave)"/><path d="M215 170H310V330H190Q240 260 215 170Z" fill="#5b2f10" opacity=".32"/></g>
+          <path d="M60 178Q180 220 300 178" fill="none" stroke="#8a5523" stroke-width="15" stroke-linecap="round"/>
+          <path d="M60 175Q180 217 300 175" fill="none" stroke="#f0c27a" stroke-width="8" stroke-linecap="round" stroke-dasharray="15 6"/>
+        </g>
+        <g id="token">
+          <ellipse cx="180" cy="86" rx="82" ry="78" fill="#a8702c"/>
+          <ellipse cx="180" cy="79" rx="82" ry="78" fill="url(#wood)"/>
+          <ellipse cx="180" cy="79" rx="69" ry="65" fill="none" stroke="#a8702c" stroke-width="3"/>
+          <text id="num" x="180" y="101" text-anchor="middle" fill="#2b0b0a">?</text>
+        </g>
+      </svg>
+    </button>
+    <button id="draw">Draw a number</button>
+  </div>
+  <div aria-live="polite">
+    <p id="hint"></p>
+    <div id="lines" hidden>
+      <div id="cards"></div>
+      <div class="row"><button id="again">Say it again</button><button id="stop">Stop</button></div>
+    </div>
+    <p id="err" hidden>The sound didn't play. Press "Say it again".</p>
+  </div>
+</main>
+<section class="board"><main>
+  <p id="count"></p>
+  <div id="grid"></div>
+  <footer>In the Neapolitan Smorfia every number has a meaning, some of them rude. Most translations are by machine, so <a href="https://github.com/causius0/tombola#fix-or-add-a-language">native speakers can fix them on GitHub</a>. The code is open source; the voice recordings are for non-commercial use only.</footer>
+</main></section>
+<dialog id="pick" aria-labelledby="pt">
+  <div class="top"><h2 id="pt">Choose your languages</h2><p>They are called in the order you tap them.</p><input id="find" type="search" placeholder="Search languages" aria-label="Search languages" autocomplete="off"></div>
+  <div id="list"></div>
+  <div class="end"><p id="sum" aria-live="polite"></p><button id="done">Done</button></div>
+</dialog>
+<script src="langs.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), RTL=new Set(['ar','ar-LB','fa','he','ps','ur']);
+const read=(k,ok)=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?[...new Set(v)].filter(ok):[]}catch{return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const byCode=Object.fromEntries(LANGS.map(l=>[l.code,l])), T={}, loading={};
+let called=read('tombola-called',n=>Number.isInteger(n)&&n>=1&&n<=90), picked=read('tombola-langs',c=>byCode[c]), shown=0, armed=0;
+if(!picked.length) picked=['en','ar-LB','nap'].filter(c=>byCode[c]);
+
+/* texts: lang/<code>.js calls addTexts(code, 90 rows of [name, remark, second at which the remark starts]) */
+self.addTexts=(c,rows)=>{T[c]=rows};
+const load=c=>loading[c]??=new Promise(ok=>{const s=document.createElement('script');s.src=`lang/${c}.js`;s.onload=ok;s.onerror=()=>{delete loading[c];ok()};document.head.append(s)});
+const file=(c,n)=>`audio/${c}/${String(n).padStart(2,'0')}.mp3`;
+
+/* player: one <audio> element walks through steps, because phones only trust an element the user has started */
+const snd=new Audio(); let steps=[], step=null, heard=false;
+function run(list){steps=list;heard=false;$('err').hidden=true;next()}
+function next(){
+  step=steps.shift()||null; light(step?.lang);
+  if(!step){snd.pause();return}
+  const s=step, same=snd.getAttribute('src')===s.src;
+  if(!same) snd.src=s.src;
+  const seek=()=>{if(step===s&&Math.abs(snd.currentTime-s.from)>.02)snd.currentTime=s.from};
+  if(same&&snd.readyState) seek(); else if(s.from) snd.addEventListener('loadedmetadata',seek,{once:true});
+  snd.play().then(()=>{if(s.lang)heard=true}).catch(e=>{if(step===s&&e.name==='NotAllowedError'){steps=[];step=null;light();$('err').hidden=false}});
+}
+function check(){if(step?.to&&!snd.paused&&!snd.seeking&&snd.currentTime>=step.to)next()}
+snd.ontimeupdate=check; snd.onended=()=>next();
+snd.onerror=()=>{if(!step)return;const last=!steps.length;next();if(last&&!heard)$('err').hidden=false};
+(function frame(){check();requestAnimationFrame(frame)})();
+function hush(){steps=[];step=null;snd.pause();light()}
+function light(c){for(const b of $('cards').children)b.classList.toggle('on',b.dataset.c===c)}
+const whole=(c,n)=>({lang:c,src:file(c,n),from:0});
+/* every language says the number, then the meanings come back in reverse order */
+function script(n){
+  const L=picked.filter(c=>T[c]), out=[], cue=c=>T[c][n-1][2];
+  L.forEach((c,i)=>{if(i<L.length-1&&cue(c))out.push({lang:c,src:file(c,n),from:0,to:cue(c)-.03})});
+  [...L].reverse().forEach((c,i)=>out.push(i?{lang:c,src:file(c,n),from:cue(c)}:whole(c,n)));
+  return out;
+}
+
+function show(n){
+  shown=n; $('num').textContent=n||'?'; $('hint').hidden=!!n; $('lines').hidden=!n;
+  const names=picked.map(c=>byCode[c].english), last=names.length>1?' and '+names.pop():'';
+  $('hint').textContent=`Press the button. The number is called in ${names.length>5?names.length+1+' languages':names.join(', ')+last}, with a word on what it means in Naples.`;
+  $('langs').textContent=`Languages (${picked.length})`;
+  $('cards').className=picked.length>3?'many':'';
+  $('cards').replaceChildren(...(n?picked:[]).map(c=>{
+    const b=document.createElement('button'), r=T[c]?.[n-1]||['…',''];
+    b.className='say'; b.dataset.c=b.lang=c; b.dir=RTL.has(c)?'rtl':'ltr';
+    for(const [tag,t] of [['small',byCode[c].name],['b',r[0]],['span',r[1]]]){const e=document.createElement(tag);e.textContent=t;b.append(e)}
+    b.onclick=()=>run([whole(c,n)]); return b;
+  }));
+  light(step?.lang);
+  for(const b of $('grid').children){
+    const k=+b.dataset.n, out=called.includes(k);
+    b.className=k===n?'now':out?'out':''; b.disabled=!out;
+    b.setAttribute('aria-label',k+(out?', called. Hear it again':', not called yet'));
+  }
+  const c=called.length;
+  $('count').textContent=c===90?'All 90 numbers are out':c?`${c} called, ${90-c} still in the basket. Tap a called number to hear it again.`:'All 90 numbers are in the basket';
+  $('draw').disabled=c===90; $('draw').textContent=c===90?'Basket is empty':'Draw a number';
+}
+function draw(){
+  const left=Array.from({length:90},(_,i)=>i+1).filter(n=>!called.includes(n));
+  if(!left.length) return;
+  const lim=2**32-2**32%left.length, r=new Uint32Array(1);      // every number equally likely
+  do crypto.getRandomValues(r); while(r[0]>=lim);
+  const n=left[r[0]%left.length];
+  called.push(n); save('tombola-called',called); disarm(); hush(); show(n);
+  for(const c of picked){const a=new Audio();a.preload='auto';a.src=file(c,n)}      // fetch ahead
+  run([{src:'audio/rattle.mp3',from:0},...script(n)]);
+  const s=document.querySelector('.pick'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
+}
+function repeat(n){hush();show(n);run(script(n))}
+function disarm(){clearTimeout(armed);armed=0;$('new').textContent='New game'}
+
+/* language picker */
+function list(){
+  const q=$('find').value.trim().toLowerCase();
+  for(const b of $('list').querySelectorAll('button')){
+    const l=byCode[b.dataset.c], i=picked.indexOf(l.code);
+    b.hidden=!(l.name+' '+l.english+' '+l.code).toLowerCase().includes(q);
+    b.setAttribute('aria-pressed',i>=0); b.querySelector('i').textContent=i>=0?i+1:'';
+  }
+  for(const h of $('list').querySelectorAll('h3')) h.hidden=!$('list').querySelector(`[data-m="${h.dataset.h}"]:not([hidden])`);
+  $('done').disabled=!picked.length;
+  $('sum').textContent=picked.length?`${picked.length} chosen, about ${Math.round(picked.length*6.5+1)} seconds a number`:'Choose at least one language';
+}
+$('list').innerHTML=[0,1].map(m=>`<h3 data-h="${m}">${m?'Translated by machine':'Written for this game'}</h3>`+LANGS.filter(l=>(l.machine||0)===m).map(l=>`<button data-c="${l.code}" data-m="${m}"><span><b lang="${l.code}">${l.name}</b><small>${l.english}</small></span><i></i></button>`).join('')).join('');
+$('list').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;picked=picked.includes(c)?picked.filter(x=>x!==c):[...picked,c];load(c);list()};
+$('find').oninput=list;
+$('langs').onclick=()=>{hush();$('find').value='';list();$('pick').showModal()};
+$('done').onclick=()=>{$('pick').close();$('draw').focus()};
+$('pick').onclick=e=>{if(e.target===$('pick'))$('pick').close()};
+$('pick').onclose=async()=>{$('draw').focus();if(!picked.length)picked=['en'];save('tombola-langs',picked);show(shown);await Promise.all(picked.map(load));show(shown)};
+
+$('grid').innerHTML=Array.from({length:90},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('');
+$('draw').onclick=$('basket').onclick=draw;
+$('again').onclick=()=>repeat(shown);
+$('stop').onclick=hush;
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)repeat(+b.dataset.n)};
+$('new').onclick=()=>{
+  if(called.length&&!armed){$('new').textContent='Clear the board?';armed=setTimeout(disarm,4000);return}
+  disarm();called=[];save('tombola-called',called);hush();show(0);
+};
+const isDraw=e=>e.code==='Space'&&!$('pick').open&&!e.target.closest('button:not(#draw):not(#basket),a,input');
+addEventListener('keydown',e=>{if(isDraw(e)){e.preventDefault();if(!e.repeat)draw()}});
+addEventListener('keyup',e=>{if(isDraw(e))e.preventDefault()});
+show(called.at(-1)||0);
+Promise.all(picked.map(load)).then(()=>show(shown));
+}
+</script>
+</body>
+</html>

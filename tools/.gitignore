@@ -1,0 +1,6 @@
+.cache/
+clips/
+it/
+__pycache__/
+clips.py
+hear.py
